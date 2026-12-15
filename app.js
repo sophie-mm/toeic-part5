@@ -11,8 +11,11 @@ let store = load();
 let session = null;
 
 function load(){
-  try{ return JSON.parse(localStorage.getItem(KEY)) || {wrong:[],best:null,answered:0,correct:0}; }
-  catch(e){ return {wrong:[],best:null,answered:0,correct:0}; }
+  try{
+    const s = JSON.parse(localStorage.getItem(KEY)) || {wrong:[],best:null,answered:0,correct:0};
+    if(!s.done) s.done = {};
+    return s;
+  }catch(e){ return {wrong:[],best:null,answered:0,correct:0,done:{}}; }
 }
 function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
 function shuffle(a){ a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
@@ -22,13 +25,18 @@ function show(id){ ["home","quiz","result"].forEach(x=>document.getElementById(x
 function renderHome(){
   document.getElementById("stats").innerHTML =
     `<div><b>${Q.length.toLocaleString()}</b>問題</div>`+
-    `<div><b>${store.answered.toLocaleString()}</b>解いた数</div>`+
+    `<div><b>${Object.keys(store.done).length.toLocaleString()}</b>やった問題</div>`+
     `<div><b>${store.wrong.length.toLocaleString()}</b>復習待ち</div>`;
   document.getElementById("reviewCount").textContent =
     store.wrong.length ? `${store.wrong.length}問たまっています` : "間違えた問題がここにたまります";
   document.getElementById("cats").innerHTML = CATS.map(([key,name,desc])=>{
-    const n = Q.filter(q=>q.cat===key).length;
-    return `<button class="mode" data-cat="${key}">${name}（${n}問）<span>${desc}</span></button>`;
+    const qs = Q.filter(q=>q.cat===key);
+    const n = qs.length;
+    const done = qs.filter(q=>store.done[q.id]).length;
+    const pct = n ? Math.round(done/n*100) : 0;
+    return `<button class="mode" data-cat="${key}">${name}（${n}問）<span>${desc}</span>`+
+      `<span class="catBarWrap"><span class="catBar" style="width:${pct}%"></span></span>`+
+      `<span class="catProgress">${done} / ${n} 問やった（${pct}%）</span></button>`;
   }).join("");
   document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>start("cat",b.dataset.cat));
   const ua = navigator.userAgent;
@@ -60,7 +68,7 @@ function renderQuestion(){
   document.getElementById("scoreText").textContent = `正解 ${session.correct} 問`;
   document.getElementById("progressBar").style.width =
     session.mode==="endless" ? "100%" : `${(session.i/session.pool.length)*100}%`;
-  document.getElementById("targetText").textContent = q.target;
+  document.getElementById("targetText").textContent = q.grammar;
   document.getElementById("questionText").textContent = q.q;
   document.getElementById("feedback").hidden = true;
   document.getElementById("nextBtn").hidden = true;
@@ -77,6 +85,7 @@ function answer(i){
   const ok = i === q.answer;
   if(ok) session.correct++;
   store.answered++; if(ok) store.correct++;
+  store.done[q.id] = true;
   const wi = store.wrong.indexOf(q.id);
   if(!ok && wi<0) store.wrong.push(q.id);
   if(ok && wi>=0) store.wrong.splice(wi,1);
@@ -93,7 +102,6 @@ function answer(i){
     `<dl><dt>正解</dt><dd>(${"ABCD"[q.answer]}) ${esc(q.choices[q.answer])}</dd>`+
     `<dt>解説</dt><dd>${esc(q.exp)}</dd>`+
     `<dt>訳</dt><dd>${esc(q.trans)}</dd>`+
-    `<dt>キー語彙</dt><dd>${esc(q.key)}</dd>`+
     `<dt>文法事項</dt><dd>${esc(q.grammar)}</dd></dl>`;
   fb.hidden = false;
   const next = document.getElementById("nextBtn");
