@@ -1,7 +1,7 @@
 {
-  "name": "TOEIC Part5 関連問題1800",
-  "short_name": "Part5関連1800",
-  "description": "TOEIC Part 5形式の関連問題1800問。名詞の塊と文法のポイントを練習できます。",
+  "name": "TOEIC Part5",
+  "short_name": "Part5",
+  "description": "TOEIC Part 5形式",
   "lang": "ja",
   "start_url": ".",
   "scope": ".",
