@@ -1,10 +1,16 @@
 const Q = window.QUESTIONS || [];
 const CATS = [
-  ["main","主ポイント","元問題で聞かれていた文法・語法"],
-  ["sub","副次ポイント","文の中に仕込まれた別のポイント"],
-  ["prep","前置詞・冠詞とのつながり","responsible for、a / the の使い分けなど"],
-  ["count","可算・不可算・単複","information は数えられない、など"],
-  ["similar","似た語のコロケーション","make / do、raise / rise など"],
+  ["vocab","語彙・コロケーション・熟語","単語の意味や決まった結びつき"],
+  ["verb","動詞の形","時制・受動態・分詞・不定詞など"],
+  ["count","冠詞・可算不可算・単複","a / the、数えられるかどうか"],
+  ["adv","品詞（副詞）","動詞や分詞を修飾する形"],
+  ["adj","品詞（形容詞）","名詞を修飾する形"],
+  ["prep","前置詞","responsible for など"],
+  ["noun","品詞（名詞）","名詞の形を選ぶ問題"],
+  ["compound","複合名詞","名詞の塊の作り方"],
+  ["pron","代名詞・関係詞","who / which / whose など"],
+  ["conj","接続詞","although / because など"],
+  ["comp","比較","than や as 〜 as など"],
 ];
 const KEY = "toeic-part5-1800-v1";
 let store = load();
