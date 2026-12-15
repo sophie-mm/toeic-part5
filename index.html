@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E8B74">
+<title>TOEIC Part5 関連問題1800</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="paw" aria-hidden="true">🐾</div>
+  <div>
+    <h1>TOEIC Part5 関連問題1800</h1>
+    <p>名詞の塊と文法のポイントを、少しずつ。</p>
+  </div>
+</header>
+<main>
+  <section id="home">
+    <div class="card stats" id="stats"></div>
+    <button class="mode primary" data-mode="random30">ランダム30問<span>本番形式で30問</span></button>
+    <button class="mode" data-mode="endless">全問ランダム<span>終わりなく1問ずつ</span></button>
+    <h2>狙い別に練習</h2>
+    <div id="cats"></div>
+    <button class="mode review" data-mode="review">間違えた問題だけ復習<span id="reviewCount"></span></button>
+    <p class="note">記録はこの端末の中だけに保存されます。アカウント登録はいりません。</p>
+    <p class="note install" id="installNote"></p>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="progressWrap"><div id="progressBar"></div></div>
+    <div class="meta"><span id="progressText"></span><span id="scoreText"></span></div>
+    <div class="card">
+      <div class="target" id="targetText"></div>
+      <p class="question" id="questionText"></p>
+      <div id="choices"></div>
+      <div id="feedback" hidden></div>
+    </div>
+    <button id="nextBtn" class="next" hidden>次の問題へ</button>
+    <button id="quitBtn" class="quit">やめてホームへ</button>
+  </section>
+
+  <section id="result" hidden>
+    <div class="card resultCard">
+      <div class="hanamaru" aria-hidden="true">💮</div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <p id="bestText"></p>
+    </div>
+    <button class="mode primary" id="againBtn">もう一度</button>
+    <button class="mode" id="homeBtn">ホームへ</button>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
