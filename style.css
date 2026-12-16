@@ -7,7 +7,7 @@ header p{margin:4px 0 0;font-size:13px;opacity:.92}
 main{max-width:680px;margin:0 auto;padding:18px 14px 42px}
 .card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 14px rgba(31,111,91,.12);margin-bottom:16px}
 .stats{display:flex;justify-content:space-around;text-align:center;font-size:13px;color:#4c6b64}
-.stats b{display:block;font-size:22px;color:#eaf6f1}
+.stats b{display:block;font-size:22px;color:#eaf6f}
 button{font:inherit;cursor:pointer}
 .mode{display:block;width:100%;text-align:left;background:#fff;color:#1F6F5B;border:2px solid #bfe3d8;border-radius:16px;padding:17px 18px;font-size:18px;font-weight:700;margin:0 0 12px;min-height:64px}
 .mode span{display:block;font-size:13px;font-weight:400;color:#5b7a72;margin-top:3px}
