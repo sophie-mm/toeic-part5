@@ -55,3 +55,9 @@ h2{font-size:16px;color:#1F6F5B;margin:22px 4px 10px}
 .mode .catDesc{display:inline;font-size:12px;margin-top:0}
 .mode .catProgress{margin-left:auto}
 .catMode .catBarWrap{display:block;width:100%;margin-top:8px}
+
+.catHead{flex-wrap:nowrap;gap:6px}
+.catName{font-size:15px;white-space:nowrap}
+.mode .catDesc{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode .catProgress{font-size:12px}
+.catMode{padding:12px 14px}

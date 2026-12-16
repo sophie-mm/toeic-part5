@@ -45,7 +45,6 @@ function renderHome(){
     const pct = n ? Math.round(done/n*100) : 0;
     return `<button class="mode catMode" data-cat="${key}">`+
       `<span class="catHead"><span class="catName">${name}（${n}問）</span>`+
-      `<span class="catDesc">${desc}</span>`+
       `<span class="catProgress">${done}/${n}（${pct}%）</span></span>`+
       `<span class="catBarWrap"><span class="catBar" style="width:${pct}%"></span></span></button>`;
   }).join("");
