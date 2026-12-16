@@ -1,15 +1,15 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#eaf6f1;color:#23403a}
-header{background:#f0a3ec;color:#fff;padding:20px 18px;display:flex;gap:14px;align-items:center}
+header{background:#f03ce6;color:#fff;padding:20px 18px;display:flex;gap:14px;align-items:center}
 header h1{font-size:21px;margin:0;line-height:1.35}
 header p{margin:4px 0 0;font-size:13px;opacity:.92}
 .paw{font-size:38px;background:#fff;border-radius:50%;width:64px;height:64px;display:grid;place-items:center;flex:0 0 auto}
 main{max-width:680px;margin:0 auto;padding:18px 14px 42px}
 .card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 14px rgba(31,111,91,.12);margin-bottom:16px}
 .stats{display:flex;justify-content:space-around;text-align:center;font-size:13px;color:#4c6b64}
-.stats b{display:block;font-size:22px;color:#eaf6f}
+.stats b{display:block;font-size:22px;color:#f03ce6}
 button{font:inherit;cursor:pointer}
-.mode{display:block;width:100%;text-align:left;background:#fff;color:#1F6F5B;border:2px solid #bfe3d8;border-radius:16px;padding:17px 18px;font-size:18px;font-weight:700;margin:0 0 12px;min-height:64px}
+.mode{display:block;width:100%;text-align:left;background:#fff;color:#f03ce6;border:2px solid #bfe3d8;border-radius:16px;padding:17px 18px;font-size:18px;font-weight:700;margin:0 0 12px;min-height:64px}
 .mode span{display:block;font-size:13px;font-weight:400;color:#5b7a72;margin-top:3px}
 .mode.primary{background:#2E8B74;color:#fff;border-color:#2E8B74}
 .mode.primary span{color:#dff3ec}
