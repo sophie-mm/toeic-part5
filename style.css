@@ -49,3 +49,9 @@ h2{font-size:16px;color:#1F6F5B;margin:22px 4px 10px}
 .catMode .catBarWrap{flex:1 1 auto;margin-top:0;min-width:40px}
 .mode .catProgress{white-space:nowrap;margin-top:0}
 .mode .catDesc{font-size:12px;margin-top:2px}
+
+.catHead{flex-wrap:wrap}
+.catName{white-space:normal}
+.mode .catDesc{display:inline;font-size:12px;margin-top:0}
+.mode .catProgress{margin-left:auto}
+.catMode .catBarWrap{display:block;width:100%;margin-top:8px}
