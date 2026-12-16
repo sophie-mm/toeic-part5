@@ -43,9 +43,11 @@ function renderHome(){
     const n = qs.length;
     const done = qs.filter(q=>store.done[q.id]).length;
     const pct = n ? Math.round(done/n*100) : 0;
-    return `<button class="mode" data-cat="${key}">${name}（${n}問）<span>${desc}</span>`+
+    return `<button class="mode catMode" data-cat="${key}">`+
+      `<span class="catHead"><span class="catName">${name}（${n}問）</span>`+
       `<span class="catBarWrap"><span class="catBar" style="width:${pct}%"></span></span>`+
-      `<span class="catProgress">${done} / ${n} 問やった（${pct}%）</span></button>`;
+      `<span class="catProgress">${done}/${n}（${pct}%）</span></span>`+
+      `<span class="catDesc">${desc}</span></button>`;
   }).join("");
   document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>start("cat",b.dataset.cat));
   const ua = navigator.userAgent;

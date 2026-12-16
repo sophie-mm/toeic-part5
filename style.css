@@ -42,3 +42,10 @@ h2{font-size:16px;color:#1F6F5B;margin:22px 4px 10px}
 .catBarWrap{display:block;height:10px;background:#cfe9df;border-radius:99px;overflow:hidden;margin-top:10px}
 .catBar{display:block;height:100%;background:#2E8B74;border-radius:99px;transition:width .3s}
 .mode .catProgress{font-size:12px;color:#1F6F5B;font-weight:700;margin-top:5px}
+
+.catMode{padding:13px 16px;margin-bottom:9px;min-height:0}
+.catHead{display:flex;align-items:center;gap:10px}
+.catName{font-size:17px;font-weight:700;color:#1F6F5B;white-space:nowrap}
+.catMode .catBarWrap{flex:1 1 auto;margin-top:0;min-width:40px}
+.mode .catProgress{white-space:nowrap;margin-top:0}
+.mode .catDesc{font-size:12px;margin-top:2px}
