@@ -44,9 +44,9 @@ function renderHome(){
     const done = qs.filter(q=>store.done[q.id]).length;
     const pct = n ? Math.round(done/n*100) : 0;
     return `<button class="mode catMode" data-cat="${key}">`+
-      `<span class="catHead"><span class="catName">${name}（${n}問）</span>`+
-      `<span class="catProgress">${done}/${n}（${pct}%）</span></span>`+
-      `<span class="catBarWrap"><span class="catBar" style="width:${pct}%"></span></span></button>`;
+      `<span class="catName">${name.replaceAll("・","・<wbr>")}</span>`+
+      `<span class="catSide"><span class="catBarWrap"><span class="catBar" style="width:${pct}%"></span></span>`+
+      `<span class="catProgress">${done}/${n}問（${pct}%）</span></span></button>`;
   }).join("");
   document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>start("cat",b.dataset.cat));
   const ua = navigator.userAgent;
@@ -58,13 +58,12 @@ function renderHome(){
 
 function start(mode, cat){
   let pool;
-  if(mode==="random30") pool = shuffle(Q).slice(0,30);
-  else if(mode==="endless") pool = shuffle(Q);
-  else if(mode==="cat") pool = shuffle(Q.filter(q=>q.cat===cat)).slice(0,30);
+  if(mode==="random15") pool = shuffle(Q).slice(0,15);
+  else if(mode==="cat") pool = shuffle(Q.filter(q=>q.cat===cat)).slice(0,15);
   else if(mode==="review"){
     const ids = new Set(store.wrong);
     pool = shuffle(Q.filter(q=>ids.has(q.id)));
-    if(!pool.length){ alert("復習待ちの問題はまだありません。まずはランダム30問からどうぞ🐾"); return; }
+    if(!pool.length){ alert("復習待ちの問題はまだありません。まずはランダム15問からどうぞ🐾"); return; }
   }
   session = {mode, cat, pool, i:0, correct:0, answered:false};
   show("quiz"); renderQuestion();
@@ -73,11 +72,11 @@ function start(mode, cat){
 function renderQuestion(){
   const q = session.pool[session.i];
   session.answered = false;
-  const total = session.mode==="endless" ? "∞" : session.pool.length;
+  const total = session.pool.length;
   document.getElementById("progressText").textContent = `${session.i+1} / ${total} 問目`;
   document.getElementById("scoreText").textContent = `正解 ${session.correct} 問`;
   document.getElementById("progressBar").style.width =
-    session.mode==="endless" ? "100%" : `${(session.i/session.pool.length)*100}%`;
+    `${(session.i/session.pool.length)*100}%`;
   document.getElementById("targetText").textContent = q.grammar;
   document.getElementById("questionText").textContent = q.q;
   document.getElementById("feedback").hidden = true;
@@ -115,24 +114,21 @@ function answer(i){
     `<dt>文法事項</dt><dd>${esc(q.grammar)}</dd></dl>`;
   fb.hidden = false;
   const next = document.getElementById("nextBtn");
-  next.textContent = (session.mode!=="endless" && session.i===session.pool.length-1) ? "結果を見る" : "次の問題へ";
+  next.textContent = session.i===session.pool.length-1 ? "結果を見る" : "次の問題へ";
   next.hidden = false;
   next.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 
 function next(){
   session.i++;
-  if(session.mode==="endless" && session.i>=session.pool.length){
-    session.pool = shuffle(Q); session.i = 0;
-  }
-  if(session.mode!=="endless" && session.i>=session.pool.length) return finish();
+  if(session.i>=session.pool.length) return finish();
   renderQuestion();
 }
 
 function finish(){
   const total = session.pool.length, c = session.correct;
-  if(session.mode==="random30"){
-    if(!store.best || c>store.best.correct){ store.best={correct:c,total}; save(); }
+  if(session.mode==="random15"){
+    if(!store.best15 || c>store.best15.correct){ store.best15={correct:c,total}; save(); }
   }
   document.getElementById("resultTitle").textContent = `${total}問中 ${c}問 正解！`;
   document.getElementById("resultText").textContent =
@@ -141,7 +137,7 @@ function finish(){
     c>=total*0.5 ? "半分以上できました。間違えた問題は復習に入れてあります💮" :
     "最後まで解ききりました。それが一番大事です💮 間違えた問題は復習で少しずつどうぞ。";
   document.getElementById("bestText").textContent =
-    store.best ? `ランダム30問の最高記録：${store.best.correct} / ${store.best.total} 問` : "";
+    store.best15 ? `ランダム15問の最高記録：${store.best15.correct} / ${store.best15.total} 問` : "";
   show("result");
 }
 

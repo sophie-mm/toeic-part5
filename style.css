@@ -1,37 +1,37 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:#ffeef3;color:#4a2e3a}
-header{background:#f03ce6;color:#fff;padding:20px 18px;display:flex;gap:14px;align-items:center}
+header{background:#ffd9e7;color:#fff;padding:20px 18px;display:flex;gap:14px;align-items:center}
 header h1{font-size:21px;margin:0;line-height:1.35}
 header p{margin:4px 0 0;font-size:13px;opacity:.92}
 .paw{font-size:38px;background:#fff;border-radius:50%;width:64px;height:64px;display:grid;place-items:center;flex:0 0 auto}
 main{max-width:680px;margin:0 auto;padding:18px 14px 42px}
 .card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 3px 14px rgba(190,70,120,.12);margin-bottom:16px}
 .stats{display:flex;justify-content:space-around;text-align:center;font-size:13px;color:#7a5563}
-.stats b{display:block;font-size:22px;color:#f03ce6}
+.stats b{display:block;font-size:22px;color:#ffd9e7}
 button{font:inherit;cursor:pointer}
-.mode{display:block;width:100%;text-align:left;background:#fff;color:#f03ce6;border:2px solid #f9d3df;border-radius:16px;padding:17px 18px;font-size:18px;font-weight:700;margin:0 0 12px;min-height:64px}
+.mode{display:block;width:100%;text-align:left;background:#fff;color:#ffd9e7;border:2px solid #f9d3df;border-radius:16px;padding:17px 18px;font-size:18px;font-weight:700;margin:0 0 12px;min-height:64px}
 .mode span{display:block;font-size:13px;font-weight:400;color:#856270;margin-top:3px}
-.mode.primary{background:#f03ce6;color:#fff;border-color:#f03ce6}
-.mode.primary span{color:#ffe6fc}
+.mode.primary{background:#ffd9e7;color:#fff;border-color:#ffd9e7}
+.mode.primary span{color:#8c5a6e}
 .mode.review{border-color:#f2c9d8;color:#9c4a6d}
-h2{font-size:16px;color:#b0249f;margin:22px 4px 10px}
+h2{font-size:16px;color:#a8466f;margin:22px 4px 10px}
 .note{font-size:12px;color:#8c6a77;text-align:center;line-height:1.7}
 .progressWrap{height:10px;background:#f9d3df;border-radius:99px;overflow:hidden}
-#progressBar{height:100%;background:#f03ce6;width:0;transition:width .3s}
+#progressBar{height:100%;background:#ffd9e7;width:0;transition:width .3s}
 .meta{display:flex;justify-content:space-between;font-size:13px;color:#7a5563;margin:9px 2px 12px}
-.target{display:inline-block;background:#ffeef3;color:#b0249f;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}
+.target{display:inline-block;background:#ffeef3;color:#a8466f;border-radius:99px;padding:5px 11px;font-size:12px;font-weight:700}
 .question{font-size:20px;line-height:1.65;margin:16px 0 20px}
 .choice{display:block;width:100%;text-align:left;background:#fff8fa;border:2px solid #f9d3df;border-radius:14px;padding:15px 16px;font-size:17px;margin-bottom:11px;min-height:58px;color:#4a2e3a}
 .choice:active{transform:scale(.99)}
-.choice.correct{background:#ffd9f7;border-color:#f03ce6;font-weight:700}
+.choice.correct{background:#ffe3ee;border-color:#ffd9e7;font-weight:700}
 .choice.wrong{background:#f0eef0;border-color:#8f8a8e}
 .choice:disabled{opacity:1}
 #feedback{border-top:2px dashed #f9d3df;margin-top:16px;padding-top:14px;line-height:1.75;font-size:15px}
 #feedback .verdict{font-size:19px;font-weight:800}
-#feedback .ok{color:#b0249f}#feedback .ng{color:#5f5a5e}
-#feedback dt{font-weight:700;color:#b0249f;margin-top:10px}
+#feedback .ok{color:#a8466f}#feedback .ng{color:#5f5a5e}
+#feedback dt{font-weight:700;color:#a8466f;margin-top:10px}
 #feedback dd{margin:2px 0 0}
-.next{display:block;width:100%;background:#f03ce6;color:#fff;border:0;border-radius:16px;padding:17px;font-size:18px;font-weight:700;min-height:62px}
+.next{display:block;width:100%;background:#ffd9e7;color:#fff;border:0;border-radius:16px;padding:17px;font-size:18px;font-weight:700;min-height:62px}
 .quit{display:block;margin:14px auto 0;background:none;border:0;color:#8c6a77;font-size:14px;padding:10px}
 .resultCard{text-align:center;padding:30px 18px}
 .hanamaru{font-size:64px}
@@ -39,25 +39,27 @@ h2{font-size:16px;color:#b0249f;margin:22px 4px 10px}
 .resultCard p{line-height:1.8}
 [hidden]{display:none!important}
 
-.catBarWrap{display:block;height:10px;background:#f9d3df;border-radius:99px;overflow:hidden;margin-top:10px}
-.catBar{display:block;height:100%;background:#f03ce6;border-radius:99px;transition:width .3s}
-.mode .catProgress{font-size:12px;color:#b0249f;font-weight:700;margin-top:5px}
+/* 薄いピンクの上は濃い色の文字 */
+header,.mode.primary,.next{color:#6e2f4a}
+.mode,.stats b{color:#a8466f}
+.mode.primary{color:#6e2f4a;border-color:#f6bcd2}
+#progressBar,.choice.correct{border-color:#e889ae}
+#progressBar{background:#ee95b8}
 
-.catMode{padding:13px 16px;margin-bottom:9px;min-height:0}
-.catHead{display:flex;align-items:center;gap:10px}
-.catName{font-size:17px;font-weight:700;color:#b0249f;white-space:nowrap}
-.catMode .catBarWrap{flex:1 1 auto;margin-top:0;min-width:40px}
-.mode .catProgress{white-space:nowrap;margin-top:0}
-.mode .catDesc{font-size:12px;margin-top:2px}
+/* スクロールを減らすための詰め */
+header{padding:10px 14px;gap:10px}
+header h1{font-size:18px}
+header p{margin:0;font-size:12px}
+.paw{font-size:22px;width:40px;height:40px}
+main{padding-top:10px}
+.stats{padding:6px 10px;font-size:11px;margin-bottom:10px}
+.stats b{display:inline;font-size:13px;margin-right:2px}
+.mode{padding:10px 14px;margin-bottom:8px;min-height:0}
+h2{margin:10px 4px 6px}
 
-.catHead{flex-wrap:wrap}
-.catName{white-space:normal}
-.mode .catDesc{display:inline;font-size:12px;margin-top:0}
-.mode .catProgress{margin-left:auto}
-.catMode .catBarWrap{display:block;width:100%;margin-top:8px}
-
-.catHead{flex-wrap:nowrap;gap:6px}
-.catName{font-size:15px;white-space:nowrap}
-.mode .catDesc{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mode .catProgress{font-size:12px}
-.catMode{padding:12px 14px}
+.catMode{display:flex;align-items:center;gap:10px;padding:9px 12px;margin-bottom:6px;min-height:48px}
+.mode .catName{flex:1;min-width:0;margin:0;font-size:17px;font-weight:700;line-height:1.35;color:#a8466f;word-break:keep-all;overflow-wrap:anywhere}
+.mode .catSide{flex:0 0 36%;margin:0;text-align:right}
+.catBarWrap{display:block;height:8px;background:#fbe4ec;border-radius:99px;overflow:hidden}
+.catBar{display:block;height:100%;background:#ee95b8;border-radius:99px}
+.mode .catProgress{display:block;margin:2px 0 0;font-size:10px}
