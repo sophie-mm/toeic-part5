@@ -20,6 +20,9 @@ function load(){
   try{
     const s = JSON.parse(localStorage.getItem(KEY)) || {wrong:[],best:null,answered:0,correct:0};
     if(!s.done) s.done = {};
+    const valid = new Set(Q.map(q=>q.id));
+    s.wrong = (s.wrong||[]).filter(id=>valid.has(id));
+    Object.keys(s.done).forEach(id=>{ if(!valid.has(id)) delete s.done[id]; });
     return s;
   }catch(e){ return {wrong:[],best:null,answered:0,correct:0,done:{}}; }
 }
